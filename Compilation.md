@@ -1,0 +1,87 @@
+# Introduction #
+
+Tired of waiting for the next update? Want to get the latest developer version? You can compile the program yourself.
+
+
+# Windows #
+
+## Dependancies ##
+
+Bullets with '`*`' are mandatory, other are optionals. Note that the used compiler is MSVC 2013. You can use MinGW or a more recent version of MSVC if it works for you. However know that this is the one I use to push releases and updates.
+  * `*`Qt 5.3.1 (msvc 2013 - x86)
+  * `*`Visual Studio 2013 compiler
+  * QScintilla2 (for syntax highlighting in Javascript filename window)
+  * Google Breakpad (to handle crash and show a nice-looking crash window and backup traces)
+
+## Instructions ##
+
+### Grabber ###
+You can clone the SVN and get the latest sources with this command: " svn checkout http://imgbrd-grabber.googlecode.com/svn/trunk/ imgbrd-grabber-read-only". If you use a client such as TortoiseSVN, the path is "http://imgbrd-grabber.googlecode.com/svn/trunk/".
+
+### Qt ###
+You can find the 5.3.1 MSVC 2013 x86 version here: http://download.qt-project.org/official_releases/qt/5.3/5.3.1/qt-opensource-windows-x86-msvc2013-5.3.1.exe
+Just download and install.
+
+### Compiler ###
+You can use the free Visual Studio C++ Express version to compile (actually only the compiler is required). You can find it here: http://www.microsoft.com/visualstudio/eng/downloads#d-2010-express
+Just download and install.
+
+### QScintilla ###
+If you don't want to use QScintilla, edit the "Grabber.pro" file and comment the "CONFIG += use\_qscintilla" line (add a '#' sign at the beginning of the line).
+Else, you can find it here: http://www.riverbankcomputing.com/software/qscintilla/download
+  1. Download
+  1. Open the Qt command prompt (you can find it in the start menu)
+  1. Add Visual Studio compiler to the path by typing "C:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\vcvarsall.bat" (with quotes, else it will give you an error message on "C:\Program") in the prompt
+  1. Browse to where you extracted QScintilla using the "cd" command (for example, "cd C:\Users\Bionus\Desktop\QScintilla-gpl-2.7.2"). If it's on another hard drive, use the "cd /D" command
+  1. Type "cd Qt4Qt5" (without quotes)
+  1. Type "qmake qscintilla.pro" (without quotes)
+  1. Type "nmake" (without quotes)
+  1. Type "nmake install" (without quotes)
+  1. The dlls should now have been installed and the headers added to Qt
+
+### Google Breakpad ###
+If you don't want to use Google Breakpad, edit the "Grabber.pro" file and comment the "CONFIG += use\_breakpad" line (add a '#' sign at the beginning of the line).
+If you want to use it, I won't explain here how to configure it to work with Qt. Beware that it's a real pain to have it work with Qt on Windows.
+  1. Open "Grabber.pro"
+  1. Edit the "BREAKPAD = D:/Programmation/C++/Qt/google-breakpad" line to match where you cloned Google Breakpad
+
+
+# Linux #
+
+## Dependancies ##
+
+Bullets with '`*`' are mandatory, other are optionals.
+  * `*`Qt 5.1.1
+  * `*`g++
+  * QScintilla2 (for syntax highlighting in Javascript filename window)
+  * Google Breakpad (to handle crash and show a nice-looking crash window and backup traces)
+
+## Instructions ##
+
+### Grabber ###
+You can clone the SVN and get the latest sources with this command: " svn checkout http://imgbrd-grabber.googlecode.com/svn/trunk/ imgbrd-grabber-read-only".
+
+### Qt ###
+You can find the 5.3.1 x86 version here: http://download.qt-project.org/official_releases/qt/5.3/5.3.1/qt-opensource-linux-x86-5.3.1.run
+Just download and install.
+
+### Compiler ###
+You can use the g++ compiler to compiler the program. If it's not already installed, the process may vary depending on your Linux distribution.
+
+### QScintilla ###
+If you don't want to use QScintilla, edit the "Grabber.pro" file and comment the "CONFIG += use\_qscintilla" line (add a '#' sign at the beginning of the line).
+Else, you can find it here: http://www.riverbankcomputing.com/software/qscintilla/download
+  1. Download
+  1. Open a terminal
+  1. Browse to where you extracted QScintilla using the "cd" command (for example, "cd /home/Bionus/QScintilla-gpl-2.7.2").
+  1. Type "cd Qt4Qt5" (without quotes)
+  1. Type "qmake qscintilla.pro" (without quotes)
+  1. Type "make" (without quotes)
+  1. Type "make install" (without quotes)
+  1. The shared libraries should now have been installed and the headers added to Qt
+
+### Google Breakpad ###
+If you don't want to use Google Breakpad, edit the "Grabber.pro" file and comment the "CONFIG += use\_breakpad" line (add a '#' sign at the beginning of the line).
+If you want to use it, I won't explain here how to configure it to work with Qt, as it's a pretty complicated task.
+  1. Open "Grabber.pro"
+  1. Edit the "BREAKPAD = D:/Programmation/C++/Qt/google-breakpad" line to match where you cloned Google Breakpad
