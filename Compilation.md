@@ -1,11 +1,11 @@
-# Introduction #
+# Introduction
 
 Tired of waiting for the next update? Want to get the latest developer version? You can compile the program yourself.
 
 
-# Windows #
+# Windows
 
-## Dependancies ##
+## Dependancies
 
 Bullets with '`*`' are mandatory, other are optionals. Note that the compiler I use is MSVC 2013. You can use MinGW or a more recent version of MSVC if it works for you. However know that this is the one I use to push releases and updates. You can also theorically replace Qt 5.3.2 by any Qt version from the 5.* branch.
 
@@ -14,19 +14,19 @@ Bullets with '`*`' are mandatory, other are optionals. Note that the compiler I 
   * QScintilla2 (for syntax highlighting in Javascript filename window)
   * Google Breakpad (to handle crash and show a nice-looking crash window and backup traces)
 
-## Instructions ##
+## Instructions
 
-### Qt ###
+### Qt
 You can find the 5.3.2 MSVC 2013 x86 version here: [http://download.qt-project.org/official_releases/qt/5.3/5.3.2/qt-opensource-windows-x86-msvc2013-5.3.2.exe](http://download.qt-project.org/official_releases/qt/5.3/5.3.2/qt-opensource-windows-x86-msvc2013-5.3.2.exe)
 
 Just download and install.
 
-### Compiler ###
+### Compiler
 You can use the free Visual Studio C++ Express version to compile (actually only the compiler is required). You can find it here: [https://www.visualstudio.com/downloads/download-visual-studio-vs#d-2013-express](https://www.visualstudio.com/downloads/download-visual-studio-vs#d-2013-express)
 
 Just download and install.
 
-### QScintilla ###
+### QScintilla
 If you don't want to use QScintilla, edit the "Grabber.pro" file and comment the "CONFIG += use\_qscintilla" line (add a '#' sign at the beginning of the line).
 
 Else, you can find it here: [http://www.riverbankcomputing.com/software/qscintilla/download](http://www.riverbankcomputing.com/software/qscintilla/download)
@@ -41,7 +41,7 @@ Else, you can find it here: [http://www.riverbankcomputing.com/software/qscintil
   1. Type "nmake install" (without quotes)
   1. The dlls should now have been installed and the headers added to Qt
 
-### Google Breakpad ###
+### Google Breakpad
 If you don't want to use Google Breakpad, edit the "Grabber.pro" file and comment the "CONFIG += use\_breakpad" line (add a '#' sign at the beginning of the line).
 
 If you want to use it, I won't explain here how to configure it to work with Qt. Beware that it's a real pain to have it work with Qt on Windows.
@@ -50,9 +50,9 @@ If you want to use it, I won't explain here how to configure it to work with Qt.
   1. Edit the "BREAKPAD = D:/Programmation/C++/Qt/google-breakpad" line to match where you cloned Google Breakpad
 
 
-# Linux #
+# Linux
 
-## Dependancies ##
+## Dependancies
 
 Bullets with '`*`' are mandatory, other are optionals.
 
@@ -61,17 +61,17 @@ Bullets with '`*`' are mandatory, other are optionals.
   * QScintilla2 (for syntax highlighting in Javascript filename window)
   * Google Breakpad (to handle crash and show a nice-looking crash window and backup traces)
 
-## Instructions ##
+## Instructions
 
-### Qt ###
+### Qt
 You can find the 5.3.2 x86 version here: [http://download.qt-project.org/official_releases/qt/5.3/5.3.2/qt-opensource-linux-x86-5.3.2.run](http://download.qt-project.org/official_releases/qt/5.3/5.3.2/qt-opensource-linux-x86-5.3.2.run)
 
 Just download and install.
 
-### Compiler ###
+### Compiler
 You can use the g++ compiler to compiler the program. If it's not already installed, the process may vary depending on your Linux distribution.
 
-### QScintilla ###
+### QScintilla
 If you don't want to use QScintilla, edit the "Grabber.pro" file and comment the "CONFIG += use\_qscintilla" line (add a '#' sign at the beginning of the line).
 
 Else, you can find it here: [http://www.riverbankcomputing.com/software/qscintilla/download](http://www.riverbankcomputing.com/software/qscintilla/download)
@@ -84,7 +84,7 @@ Else, you can find it here: [http://www.riverbankcomputing.com/software/qscintil
   1. Type "make install" (without quotes)
   1. The shared libraries should now have been installed and the headers added to Qt
 
-### Google Breakpad ###
+### Google Breakpad
 If you don't want to use Google Breakpad, edit the "Grabber.pro" file and comment the "CONFIG += use\_breakpad" line (add a '#' sign at the beginning of the line.
 
 If you want to use it, I won't explain here how to configure it to work with Qt, as it's a pretty complicated task.
@@ -92,7 +92,18 @@ If you want to use it, I won't explain here how to configure it to work with Qt,
   1. Open "Grabber.pro"
   1. Edit the "BREAKPAD = D:/Programmation/C++/Qt/google-breakpad" line to match where you cloned Google Breakpad
 
-### All commands ###
+### Running
+
+If you compile the program an run it as-is, it may say something like "no sources found". The program requires to have a few files located at a specific place to run. Since this location depends on your system (usually ~/.Grabber), you can also just make the program portable by putting the binary alongside the following files/folders, all found in the "release" folder :
+
+* sites/
+* languages/
+* words.txt (not required, used for tag autocompletion)
+* settings.ini (if it doesn't exist, create it using `touch settings.ini`
+
+Another option would be to simply move the binary to the release folder after the compilation.
+
+### All commands
 
 ```
 sudo add-apt-repository --yes ppa:ubuntu-sdk-team/ppa
@@ -101,4 +112,6 @@ sudo apt-get install -qq qt5-qmake qtbase5-dev qtdeclarative5-dev qtscript5-dev 
 sudo apt-get install qt5-default qttools5-dev-tools
 qmake Grabber.pro
 make
+cp Grabber release/Grabber
+touch release/settings.ini
 ```
