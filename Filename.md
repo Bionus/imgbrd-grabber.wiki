@@ -21,8 +21,8 @@
   * %allo% : do not use this unless you know what you're doing. It is the same as %all%, but without the removal of forbidden characters and any treatment (so some images just won't save).
 
 # Dates #
-| **Expression** | **Output** |
-|:---------------|:-----------|
+| Expression      | Output      |
+| --------------- | ----------- |
 | d | the day as number without a leading zero (1 to 31) |
 | dd | the day as number with a leading zero (01 to 31) |
 | ddd | the abbreviated localized day name |
@@ -44,15 +44,16 @@
 | AP | use AM/PM display. AP will be replaced by either "AM" or "PM". |
 | ap | use am/pm display. ap will be replaced by either "am" or "pm". |
 
-All other input characters will be ignored. Any sequence of characters that are enclosed in singlequotes will be treated as text and not be used as an expression. Two consecutive singlequotes ("''") are replaced by a singlequote in the output.
+All other input characters will be ignored. Any sequence of characters that are enclosed in singlequotes will be treated as text and not be used as an expression. Two consecutive singlequotes `''` are replaced by a singlequote in the output.
 
 Some examples, assumed that the date is 21 May 2001 at 14:13:09:
-| **Format** | **Result** |
-|:-----------|:-----------|
-| dd.MM.yyyy | 21.05.2001 |
-| ddd MMMM d yy | Tue May 21 01 |
-| hh:mm:ss.zzz | 14:13:09.042 |
-| h:m:s ap | 2:13:9 pm |
+
+| Format          | Result        |
+| --------------- | ------------- |
+| `dd.MM.yyyy`    | 21.05.2001    |
+| `ddd MMMM d yy` | Tue May 21 01 |
+| `hh:mm:ss.zzz`  | 14:13:09.042  |
+| `h:m:s ap`      | 2:13:9 pm     |
 
 
 # Custom tokens #
