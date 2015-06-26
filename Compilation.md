@@ -69,7 +69,7 @@ You can find the 5.3.2 x86 version here: [http://download.qt-project.org/officia
 Just download and install.
 
 ### Compiler
-You can use the g++ compiler to compiler the program. If it's not already installed, the process may vary depending on your Linux distribution.
+You can use the g++ compiler to compile the program. If it's not already installed, the process may vary depending on your Linux distribution.
 
 ### QScintilla
 If you don't want to use QScintilla, edit the "Grabber.pro" file and comment the "CONFIG += use\_qscintilla" line (add a '#' sign at the beginning of the line).
@@ -110,6 +110,41 @@ sudo add-apt-repository --yes ppa:ubuntu-sdk-team/ppa
 sudo apt-get update -qq
 sudo apt-get install -qq qt5-qmake qtbase5-dev qtdeclarative5-dev qtscript5-dev qtmultimedia5-dev libpulse-dev
 sudo apt-get install qt5-default qttools5-dev-tools
+qmake Grabber.pro
+make
+mv Grabber release/Grabber
+touch release/settings.ini
+```
+
+# OS X
+
+## Instructions
+
+### Qt
+1. Install Xcode.
+1. Open Terminal and run this code to install the package manager, Homebrew: `ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"`
+1. `brew install qt5 --with-docs --with-developer --with-d-bus`.
+
+### Compiler
+You can use the g++ compiler to compile the program. If it's not already installed, you can easily do so using the Homebrew package manager.
+
+1. `brew install gcc`
+
+### Running
+
+If you compile the program an run it as-is, it may say something like "no sources found". The program requires to have a few files located at a specific place to run. You can make the program portable by moving the following files/folders to `/Library/Application Support/Bionus/Grabber`. Each of these items can be found in the "release" folder:
+
+* sites/
+* languages/
+* words.txt (not required, used for tag autocompletion)
+* settings.ini (if it doesn't exist, create it using `touch settings.ini`
+
+### All commands
+
+```
+ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+brew install qt5 --with-docs --with-developer --with-d-bus
+brew install gcc
 qmake Grabber.pro
 make
 mv Grabber release/Grabber
