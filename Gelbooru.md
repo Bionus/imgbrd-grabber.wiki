@@ -89,7 +89,7 @@ INSERT INTO posts(creation_date, hash, image, height, width, ext, rating, tags, 
 
 - Tag:
 ```
-NSERT INTO tag_index(tag, index_count) VALUES("%tag%", 1) ON DUPLICATE KEY UPDATE index_count = index_count+1;
+INSERT INTO tag_index(tag, index_count) VALUES("%tag%", 1) ON DUPLICATE KEY UPDATE index_count = index_count+1;
 ```
 
 - End:
