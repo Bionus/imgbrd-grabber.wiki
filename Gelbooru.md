@@ -25,20 +25,20 @@ First, we're going to install WAMP, which contains everithing required to have a
 
 # Installing Gelbooru #
 
-  1. Download the latest version of Gelbooru here (0.1.10 as I am writing this): http://gelbooru.com/index.php?page=forum&s=view&id=99
-  1. Extract it to the www directory in your WampServer installation folder. You can either extract it to a subfolder or not. If you extract it to a subfolder, the site’s url will be http://localhost/subfolder/, and if you don’t it will only be http://localhost/. It’s your choice, but if you don’t create a subfolder, you must remember to remove all the files in your www folder first. For the end of this tutorial, I’ll consider that you are using the subfolder "gelbooru".
+  1. Download the latest version of Gelbooru here (0.1.11 as I am writing this): [http://gelbooru.com/index.php?page=forum&s=view&id=99](http://gelbooru.com/index.php?page=forum&s=view&id=99)
+  1. Extract it to the www directory in your WampServer installation folder. You can either extract it to a subfolder or not. If you extract it to a subfolder, the site’s url will be http://localhost/subfolder/, and if you don’t it will only be [http://localhost/](http://localhost/). It’s your choice, but if you don’t create a subfolder, you must remember to remove all the files in your www folder first. For the end of this tutorial, I’ll consider that you are using the subfolder "gelbooru".
   1. Create a folder named "1" in the "images" folder.
   1. If you are using linux, give the "images", "images/1" and "thumbnails" folders writable permissions.
-  1. Then, go to http://localhost/phpmyadmin/. If you have to login, use "root" as username and "" as password (no password).
+  1. Then, go to [http://localhost/phpmyadmin/](http://localhost/phpmyadmin/). If you have to login, use "root" as username and "" as password (no password).
   1. Then, go to the databases tab and create a database named "gelbooru" with an "utf8\_unicode\_ci" encoding.
-> > Once done, Go to the "SQL" tab, and put this query in the text area:
+Once done, Go to the "SQL" tab, and put this query in the text area:
 ```
 SET GLOBAL log_bin_trust_function_creators = 1;
 ```
-> > Click "Go".
+Click "Go".
   1. Then, open the file "config.php" with a plain text editor (I don’t recommend using a WYSIWYG editor such as word).
-> > <table cellpadding='3'><tr><td border='2'><b>Replace the line</b></td><td><b>By</b></td></tr><tr><td><code>$mysql_pass = "test";</code></td><td><code>$mysql_pass = "";</code></td></tr><tr><td><code>$mysql_db = "asdf";</code></td><td><code>$mysql_db = "gelbooru";</code></td></tr><tr><td><code>$site_url = "http://127.0.0.1/branches/0.1.10/0.1.10/";</code></td><td><code>$site_url = "http://localhost/gelbooru";</code></td></tr><tr><td><code>$site_url3 = "Default Booru";</code></td><td><code>$site_url2 = $site_url3 = "Localbooru";</code></td></tr></table>
-> > (you can change "Localbooru" to anything: it will be the name of the booru)
+<table cellpadding='3'><tr><td border='2'><b>Replace the line</b></td><td><b>By</b></td></tr><tr><td><code>$mysql_pass = "test";</code></td><td><code>$mysql_pass = "";</code></td></tr><tr><td><code>$mysql_db = "asdf";</code></td><td><code>$mysql_db = "gelbooru";</code></td></tr><tr><td><code>$site_url = "http://127.0.0.1/branches/0.1.10/0.1.10/";</code></td><td><code>$site_url = "http://localhost/gelbooru";</code></td></tr><tr><td><code>$site_url3 = "Default Booru";</code></td><td><code>$site_url2 = $site_url3 = "Localbooru";</code></td></tr></table>
+(you can change "Localbooru" to anything: it will be the name of the booru)
   1. And finally add, just before the "?>" at the end of the file:
 ```
 $lowerlimit = 20;
@@ -51,14 +51,14 @@ $new_pthreshold = 0;
 $new_my_tags = '';
 error_reporting(0);
 ```
-> > You can of course change these values to whatever you want.
-  1. Go to http://localhost/gelbooru/install/ and register your admin account.
+You can of course change these values to whatever you want.
+  1. Go to [http://localhost/gelbooru/install/](http://localhost/gelbooru/install/) and register your admin account.
   1. If you don’t see any errors the installation went well! As the script suggests, you can now delete the c:\wamp\www\gelbooru\install folder.
   1. Finally, go to phpMyAdmin, click on the "gelbooru" database on the left menu, then click on the "SQL" tab, and put this query in the text area:
 ```
 ALTER TABLE `tag_index` ADD PRIMARY KEY (`tag`)
 ```
-> > Click "Go".
+Click "Go".
   1. You can now access your booru by going here: http://localhost/gelbooru/
   1. If you still run into errors after adding images, click on the WampServer icon on the system tray, go to "PHP > PHP settings" and uncheck "display errors".
 
@@ -70,29 +70,21 @@ ALTER TABLE `tag_index` ADD PRIMARY KEY (`tag`)
 ## 3.2.0 and higher ##
 Launch Grabber, then open the options window and go to the "Commands" part. Set it to those values:
 
-- Driver: "QMYSQL"
-
-- Host: "localhost"
-
-- User: "root"
-
-- Password: "" (nothing)
-
-- Database: "gelbooru"
-
-- Start: "" (nothing)
-
-- Image:
+* Driver: "QMYSQL"
+* Host: "localhost"
+* User: "root"
+* Password: "" (nothing)
+* Database: "gelbooru"
+* Start: "" (nothing)
+* Image:
 ```
 INSERT INTO posts(creation_date, hash, image, height, width, ext, rating, tags, directory, active_date) VALUES(NOW(), "%md5%", "%md5%.%ext%", %height%, %width%, ".%ext%", "%rating%", " %all% ", "1", "20110619");
 ```
-
-- Tag:
+* Tag:
 ```
 INSERT INTO tag_index(tag, index_count) VALUES("%tag%", 1) ON DUPLICATE KEY UPDATE index_count = index_count+1;
 ```
-
-- End:
+* End:
 ```
 UPDATE post_count SET pcount = (SELECT COUNT(*) FROM posts), last_update = (CURDATE() + 0) WHERE access_key = "posts";
 ```
