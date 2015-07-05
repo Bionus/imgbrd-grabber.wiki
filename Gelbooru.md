@@ -70,6 +70,14 @@ Click "Go".
 ## 3.2.0 and higher ##
 Launch Grabber, then open the options window and go to the "Commands" part. Set it to those values:
 
+* Tag: "" (nothing)
+* Image:
+```
+C:\Windows\System32\cmd.exe /C copy "%path%" "C:\wamp\www\gelbooru\images\1\%md5%.%ext%"
+```
+
+And, in the Database part:
+
 * Driver: "QMYSQL"
 * Host: "localhost"
 * User: "root"
@@ -78,7 +86,7 @@ Launch Grabber, then open the options window and go to the "Commands" part. Set 
 * Start: "" (nothing)
 * Image:
 ```
-INSERT INTO posts(creation_date, hash, image, height, width, ext, rating, tags, directory, active_date) VALUES(NOW(), "%md5%", "%md5%.%ext%", %height%, %width%, ".%ext%", "%rating%", " %all% ", "1", "20110619");
+INSERT INTO posts(creation_date, hash, image, height, width, ext, rating, tags, directory, active_date) VALUES(NOW(), "%md5%", "%md5%.%ext%", %height%, %width%, ".%ext%", "%rating%", " %allo% ", "1", "20110619");
 ```
 * Tag:
 ```
