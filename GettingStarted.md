@@ -11,7 +11,7 @@
 
 ## Settings ##
 If you have ignored the window that opened at first launch, the first thing to do is to set some settings. To do so, go to "Edit > Options".
-Then, go the the "Save" part. This part part must be filled up if you want to save pictures on your computer using the program. Set the "Folder" field to the location you want your images to be saved, and fill the "Filename" field (it is in a subpart of the "Save" part, you may need to expand it). For more information about the "Filename" field, you can check [this](http://code.google.com/p/imgbrd-grabber/wiki/Filename). The simplest filename is "%md5%.%ext%" (without the quotes). Make sure your format is valid before continuing.
+Then, go the the "Save" part. This part part must be filled up if you want to save pictures on your computer using the program. Set the "Folder" field to the location you want your images to be saved, and fill the "Filename" field (it is in a subpart of the "Save" part, you may need to expand it). For more information about the "Filename" field, you can check [this](https://github.com/Bionus/imgbrd-grabber/wiki/Filename). The simplest filename is "%md5%.%ext%" (without the quotes). Make sure your format is valid before continuing.
 Once finished, you can press the "Ok" button.
 
 ## Sources ##
