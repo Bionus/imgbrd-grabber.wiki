@@ -148,6 +148,6 @@ brew install qt5 --with-docs --with-developer --with-d-bus --with-mysql
 brew install gcc
 qmake Grabber.pro
 make
-mv Grabber.app release/Grabber
+mv Grabber.app release/Grabber.app
 touch release/settings.ini
 ```
