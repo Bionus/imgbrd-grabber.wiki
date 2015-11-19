@@ -94,7 +94,7 @@ If you want to use it, I won't explain here how to configure it to work with Qt,
 
 ### Running
 
-If you compile the program an run it as-is, it may say something like "no sources found". The program requires to have a few files located at a specific place to run. Since this location depends on your system (usually ~/.Grabber), you can also just make the program portable by putting the binary alongside the following files/folders, all found in the "release" folder :
+If you compile the program and run it as-is, it may say something like "no sources found". The program requires to have a few files located at a specific place to run. Since this location depends on your system (usually ~/.Grabber), you can also just make the program portable by putting the binary alongside the following files/folders, all found in the "release" folder :
 
 * sites/
 * languages/
@@ -124,7 +124,7 @@ touch release/settings.ini
 1. Install Xcode (https://itunes.apple.com/us/app/xcode/id497799835?mt=12).
 1. Open Terminal and run this code to install Homebrew, a package manager: ```ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"```
 1. `brew install qt5 --with-docs --with-developer --with-d-bus --with-mysql`.
-1. Edit `~/.bash_profile` and add the following line: `export PATH="/usr/local/Cellar/qt5/5.4.2/bin"`. This is the default path to your QT installation.
+1. Edit `~/.bash_profile` and add the following line: `export PATH="/usr/local/Cellar/qt5/5.5.0/bin"`. This is the default path to your QT installation. Be sure to update the version number.
 
 ### Compiler
 You can use the g++ compiler to compile the program. If it's not already installed, you can easily do so using the Homebrew package manager.
@@ -133,7 +133,7 @@ You can use the g++ compiler to compile the program. If it's not already install
 
 ### Running
 
-If you compile the program an run it as-is, it may say something like "no sources found". The program requires to have a few files located at a specific place to run. You can make the program portable by moving the following files/folders to `/Library/Application Support/Bionus/Grabber`. Each of these items can be found in the "release" folder:
+If you compile the program and run it as-is, it may say something like "no sources found". The program requires to have a few files located at a specific place to run. You can make the program portable by moving the following files/folders to `/Library/Application Support/Bionus/Grabber`. Each of these items can be found in the "release" folder:
 
 * sites/
 * languages/
@@ -148,6 +148,6 @@ brew install qt5 --with-docs --with-developer --with-d-bus --with-mysql
 brew install gcc
 qmake Grabber.pro
 make
-mv Grabber release/Grabber
+mv Grabber.app release/Grabber
 touch release/settings.ini
 ```
