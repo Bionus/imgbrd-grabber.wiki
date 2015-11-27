@@ -21,8 +21,8 @@ A more complex one could be:
 %artist%/%copyright%/%character%/%md5%.%ext%
 ```
 Which would generate files such as:
-* `f7deda9c6934179779f63910d5e8d2dc.png`
-* `a75b2e6c0b9247d04ff88c0aa02bb17a.gif`
+* `namu (ratias7777)/sword art online/leafa/362333f4fb4c458577ee72919cfbe10d.png`
+* `moneti (daifuku)/original/unknown/1ed625e41e7ea853fedf15d5e1a397d9.jpg`
 
 # Available tokens
 
