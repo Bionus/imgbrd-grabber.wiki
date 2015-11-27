@@ -1,4 +1,31 @@
-# Available tokens #
+# Introduction
+
+If you want to download lots of images at the same time and have each of them be downloaded in a different location or having a different filename, you have to first tell the program which filename format to use.
+
+The program has many tokens to use to ensure different and unique filenames, you can find an exhaustive list [below](#available-tokens).
+
+The most basic tokens are `md5` (an image unique identifier across all websites), `id` (an image unique identifier on a given website) and `ext` (the image's extension). Each token should be written between percent signs (`%`) to differentiate it from plain text. So if you want to use the `md5` token in your filename, you have to write `%md5%`.
+
+## Examples
+
+The most basic unique filename is:
+```
+%md5%.%ext%
+```
+Which would generate files such as:
+* `f7deda9c6934179779f63910d5e8d2dc.png`
+* `a75b2e6c0b9247d04ff88c0aa02bb17a.gif`
+
+A more complex one could be:
+```
+%artist%/%copyright%/%character%/%md5%.%ext%
+```
+Which would generate files such as:
+* `f7deda9c6934179779f63910d5e8d2dc.png`
+* `a75b2e6c0b9247d04ff88c0aa02bb17a.gif`
+
+# Available tokens
+
   * %artist%
   * %copyright%
   * %character%
@@ -20,7 +47,7 @@
   * %all% : all tags.
   * %allo% : do not use this unless you know what you're doing. It is the same as %all%, but without the removal of forbidden characters and any treatment (so some images just won't save).
 
-# Dates #
+# Dates
 | Expression      | Output      |
 | --------------- | ----------- |
 | d | the day as number without a leading zero (1 to 31) |
@@ -56,12 +83,12 @@ Some examples, assumed that the date is 21 May 2001 at 14:13:09:
 | `h:m:s ap`      | 2:13:9 pm     |
 
 
-# Custom tokens #
+# Custom tokens
 You can also add custom tokens. To do so, go to the options, "save" part and "custom tokens" subpart. Then just click the button "Add a new custom token" and choose a name and tags that will be searched (separate them with spaces). Any tags in this list found in the image will be placed into your token. For example if an image got tags "a", "b", "c", "d" and your tags list for token "test" is "a c e", "%test%" will be replaced by "a c".
 
 _Note: custom tokens with an already used name (such as %character%) will be used first._
 
-# Conditionals #
+# Conditionals
 You can use conditionals in your filename, using strict inequality signs (< and >).
 ## Simple conditionals ##
 ### Token conditionals ###
@@ -100,7 +127,7 @@ If, it does not have solo nor group:
 image -   %md5%.%ext%
 ```
 
-# Javascript #
-You can also use Javascript in your filenames. To do so, you can either use the field in the filename window, that you can open clicking the "..." button near the filename field, or by adding "javascript:" before your script.
+# JavaScript
+You can also use JavaScript in your filenames. To do so, you can either use the field in the filename window, that you can open clicking the "..." button near the filename field, or by adding "javascript:" before your script.
 
 For example, if your script is "md5 + '.' + ext", your filename will be "javascript:md5 + '.' + ext".
