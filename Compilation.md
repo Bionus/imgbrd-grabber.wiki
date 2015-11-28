@@ -133,7 +133,7 @@ You can use the g++ compiler to compile the program. If it's not already install
 
 ### Running
 
-If you compile the program and run it as-is, it may say something like "no sources found". The program requires to have a few files located at a specific place to run. You can make the program portable by moving the following files/folders to `/Library/Application Support/Bionus/Grabber`. Each of these items can be found in the "release" folder:
+If you compile the program and run it as-is, it may say something like "no sources found". The program requires to have a few files located at a specific place to run. You can make the program portable by moving the following files/folders to `grabber.app/contents/MacOS/`. Each of these items can be found in the "release" folder:
 
 * sites/
 * languages/
