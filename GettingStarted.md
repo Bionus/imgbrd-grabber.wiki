@@ -43,10 +43,46 @@ After searching for something, you should see something as:
 
 [[images/search.png]]
 
+## Downloading
+
+### Batch downloads
+
+To download a lot of pictures at the same time, first search for the tag you want to download (or no tag if that's what you want). You should arrive on the search page. From here, just click "Get this page" to download all the images on the page you are currently seeing (usually around 20 images), or "Get all" to download all the results of your search, including further pages (can go from 1 images to thousands).
+
+Then, go to the "Downloads" tab to have a summary or what will be downloaded:
+
+[[images/downloadpage.png]]
+
+Once you are satisfied with your download list, click the "Download" button to start the download. This window should then appear:
+
+[[images/batchdownload.png]]
+
+It lists all the images that will be or are already downloaded. Now, you just have to wait. When all images are downloaded, the program will tell you and show you a summary:
+
+[[images/downloadfinished.png]]
+
+Success!
+
+### Single images
+
+To download single images, you have to "Ctrl + click" the images you want to download in the search window. They should then be marked in blue.
+
+[[images/getselected.png]]
+
+One you have selected all the images you want to download, click the "Get selected" button. It will mark these images to be downloaded in the "Downloads" tab:
+
+[[images/downloadselected.png]]
+
+Once you are satisfied with your download list, click the "Download" button.
+
 ## Sources
 
-The second thing to do is to choose from which boards you want to browse and download pictures. By default it will take the first (alphabetically) in the list, so it will very likely be [Behoimi](http://behoimi.org/). To change them, click on the "Sources" button on the bottom of the window. Just check the imageboards you want to get informations from, then press Ok.
+If you want to change the source of the pictures, just click the "Sources button" at the bottom of the window:
 
-**Note: if you select multiple imageboards, they will be put in one column by default. You can change this behavior by editing the "Columns" settings in the options.**
+[[images/sources.png]]
 
-You can also merge all results to remove duplicates checking the "Merge results" option at the bottom of the window (it is useful if you browse from sites than mirror each others, while still having their own uploaders).
+Here, you just have to check the sources you want and then click "Ok".
+
+*Note: if you select multiple sources, they will be put in one column by default. You can change this behavior by editing the "Columns" settings in the options.*
+
+Note that you can merge all results to remove duplicates checking the "Merge results" option at the bottom of the window. It is useful if you browse from sites than mirror each others, while still having their own uploaders.
