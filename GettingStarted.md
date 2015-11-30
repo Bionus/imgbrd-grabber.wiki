@@ -77,12 +77,25 @@ Once you are satisfied with your download list, click the "Download" button.
 
 ## Sources
 
+### Basic usage
+
 If you want to change the source of the pictures, just click the "Sources button" at the bottom of the window:
 
 [[images/sources.png]]
 
 Here, you just have to check the sources you want and then click "Ok".
 
-*Note: if you select multiple sources, they will be put in one column by default. You can change this behavior by editing the "Columns" settings in the options.*
+### Multiple sources
 
-Note that you can merge all results to remove duplicates checking the "Merge results" option at the bottom of the window. It is useful if you browse from sites than mirror each others, while still having their own uploaders.
+If you select multiple sources, they will be put in one column by default. You can change this behavior by editing the "Columns" settings in the options.
+
+Note that you can also merge all results to remove duplicates checking the "Merge results" option at the bottom of the window. It is useful if you browse from sites than mirror each others, while still having their own uploaders.
+
+### Logging in
+
+Some sources (for example Danbooru or Gelbooru) require to login to enable full API access. Even though it is usually not mandatory thanks to the regex fallback, it is usually strongly advised to do so.
+
+To log in a source, just enter your credentials in the "Credentials" tab of the source settings window:
+
+[[images/sourcecredentials.png]]
+
