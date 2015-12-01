@@ -100,3 +100,7 @@ To log in a source, just enter your credentials in the "Credentials" tab of the 
 [[images/sourcecredentials.png]]
 
 When you're done, you can click the "Test" button to check if your credentials are correct. Note that not all source support login checking.
+
+[[images/sourcecredentialssuccesss.png]]
+
+Success!
