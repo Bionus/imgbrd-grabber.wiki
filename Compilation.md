@@ -7,7 +7,7 @@ Tired of waiting for the next update? Want to get the latest developer version? 
 
 ## Dependancies
 
-Bullets with '`*`' are mandatory, other are optionals. Note that the compiler I use is MSVC 2013. You can use MinGW or a more recent version of MSVC if it works for you. However know that this is the one I use to push releases and updates. You can also theorically replace Qt 5.3.2 by any Qt version from the 5.* branch.
+Bullets with '`*`' are mandatory, other are optional. Note that the compiler I use is MSVC 2013. You can use MinGW or a more recent version of MSVC if it works for you. However know that this is the one I use to push releases and updates. You can also theorically replace Qt 5.3.2 by any Qt version from the 5.* branch.
 
   * `*`Qt 5.3.2 (MSVC 2013 - x86)
   * `*`Visual Studio 2013 compiler
@@ -49,12 +49,20 @@ If you want to use it, I won't explain here how to configure it to work with Qt.
   1. Open "Grabber.pro"
   1. Edit the "BREAKPAD = D:/Programmation/C++/Qt/google-breakpad" line to match where you cloned Google Breakpad
 
+# Fedora
 
+```
+sudo dnf install -y qt5-qtbase qt5-qtbase-devel qt5-qtmultimedia-devel qt5-qtscript-devel qscintilla-qt5-devel gcc-c++ --best
+qmake-qt5 Grabber.pro
+make
+mv gui/Grabber release/Grabber
+touch release/settings.ini
+```
 # Linux
 
 ## Dependancies
 
-Bullets with '`*`' are mandatory, other are optionals.
+Bullets with '`*`' are mandatory, other are optional.
 
   * `*`Qt 5.3.2
   * `*`g++
@@ -112,7 +120,7 @@ sudo apt-get install -qq qt5-qmake qtbase5-dev qtdeclarative5-dev qtscript5-dev 
 sudo apt-get install qt5-default qttools5-dev-tools
 qmake Grabber.pro
 make
-mv Grabber release/Grabber
+mv gui/Grabber release/Grabber
 touch release/settings.ini
 ```
 
