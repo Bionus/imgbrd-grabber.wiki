@@ -46,7 +46,7 @@ If you don't want to use Google Breakpad, edit the "Grabber.pro" file and commen
 
 If you want to use it, I won't explain here how to configure it to work with Qt. Beware that it's a real pain to have it work with Qt on Windows.
 
-  1. Open "Grabber.pro"
+  1. Open "Grabber.pri"
   1. Edit the "BREAKPAD = D:/Programmation/C++/Qt/google-breakpad" line to match where you cloned Google Breakpad
 
 # Fedora
@@ -97,7 +97,7 @@ If you don't want to use Google Breakpad, edit the "Grabber.pro" file and commen
 
 If you want to use it, I won't explain here how to configure it to work with Qt, as it's a pretty complicated task.
 
-  1. Open "Grabber.pro"
+  1. Open "Grabber.pri"
   1. Edit the "BREAKPAD = D:/Programmation/C++/Qt/google-breakpad" line to match where you cloned Google Breakpad
 
 ### Running
