@@ -33,7 +33,7 @@ Which would generate files such as:
 * `%model%`: boorus such as [Behoimi](http://behoimi.org/) use, adding to classical type, the "model" type.
 * `%general%`
 * `%search%`: the search that returned this image (as is).
-* `%search\_1%`, `%search\_2%`, `%search\_3%`...: first/second/third... tag of the search.
+* `%search_1%`, `%search_2%`, `%search_3%`...: first/second/third... tag of the search.
 * `%filename%`: image filename, as stored on the booru's server.
 * `%rating%`: `safe`, `questionable`, `explicit`, or `unknown`.
 * `%score%`
