@@ -26,26 +26,29 @@ Which would generate files such as:
 
 # Available tokens
 
-  * %artist%
-  * %copyright%
-  * %character%
-  * %model% : boorus such as [Behoimi](http://behoimi.org/) use, adding to classical type, the "model" type.
-  * %search% : search tags
-  * %search\_1%, %search\_2%, %search\_3%... : first/second/third/etc. tag of the search.
-  * %filename% : image filename, as stored on the booru's server.
-  * %rating%
-  * %score%
-  * %md5%
-  * %id%
-  * %website%
-  * %height%
-  * %width%
-  * %ext%
-  * %general%
-  * %date% : the date the image was posted on the server, using the format "MM-dd-yyyy HH.mm".
-  * %date:format% : the date the image was posted on the server, using the format provided after the colon. More details about the formatting of the date can be found [below](http://code.google.com/p/imgbrd-grabber/wiki/Filename#Dates). Beware of not using any character forbidden by your operating system in the format, or images won't save.
-  * %all% : all tags.
-  * %allo% : do not use this unless you know what you're doing. It is the same as %all%, but without the removal of forbidden characters and any treatment (so some images just won't save).
+* `%ext%`: the file extension.
+* `%artist%`
+* `%copyright%`
+* `%character%`
+* `%model%`: boorus such as [Behoimi](http://behoimi.org/) use, adding to classical type, the "model" type.
+* `%general%`
+* `%search%`: the search that returned this image (as is).
+* `%search\_1%`, `%search\_2%`, `%search\_3%`...: first/second/third... tag of the search.
+* `%filename%`: image filename, as stored on the booru's server.
+* `%rating%`: `safe`, `questionable`, `explicit`, or `unknown`.
+* `%score%`
+* `%md5%`: the file's MD5 hash. If not returned by the server, it is generated automatically.
+* `%id%`
+* `%website%`: the website's URL (without HTTP and trailing slash).
+* `%websitename%`: the website name as set in the sources' settings.
+* `%height%`: the image's height.
+* `%width%`: the image's width.
+* `%date%`: the date the image was posted on the server, using the format "MM-dd-yyyy HH.mm".
+* `%date:format%`: the date the image was posted on the server, using the format provided after the colon. More details about the formatting of the date can be found [below](http://code.google.com/p/imgbrd-grabber/wiki/Filename#Dates). Beware of not using any character forbidden by your operating system in the format, or images won't save.
+* `%all%`: all tags.
+* `%allo%`: do not use this unless you know what you're doing. It is the same as %all%, but without the removal of forbidden characters and any other kind treatment (using it as a filename may cause some images to not save).
+* `%url_file%`: the original URL of that file.
+* `%url_page%`: the URL of the details page of that file.
 
 # Dates
 | Expression      | Output      |
