@@ -6,7 +6,15 @@
 2. Launch the installer, then follow the instructions. By default, the program will be installed to "C:/Program Files/Grabber" (note that all your settings will be stored in "%USERPROFILE%/AppData/Local/Bionus/Grabber").
 3. If you haven't left the "start Grabber" checked at the end of the installation, go to the installation folder, then launch "Grabber.exe" (or use the shortcut created on the desktop during the installation).
 
+## Arch Linux
 
+Grabber can be installed from the aur package [imgbrd-grabber-git](https://aur.archlinux.org/packages/imgbrd-grabber-git/), and otherwise installed by following the generic Linux instructions. After installation see [Linux Configuration](#linux-configuration)
+
+## Linux
+Compile Grabber by following the instructions on the [compilation](../Compilation#linux) page. Upon completion run ```make install```.
+
+### Linux Configuration
+After installation you will need to copy the example configuration files to your local Grabber directory. this is usually ```~/.Grabber``` the example files are located at ```$INSTALLATIONPREFIX/Grabber/example/``` Grabber will not run without these files.
 
 # Usage
 
