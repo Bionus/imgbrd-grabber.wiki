@@ -44,7 +44,6 @@ Which would generate files such as:
 * `%height%`: the image's height.
 * `%width%`: the image's width.
 * `%date%`: the date the image was posted on the server, using the format "MM-dd-yyyy HH.mm".
-* `%date:format%`: the date the image was posted on the server, using the format provided after the colon. More details about the formatting of the date can be found [below](http://code.google.com/p/imgbrd-grabber/wiki/Filename#Dates). Beware of not using any character forbidden by your operating system in the format, or images won't save.
 * `%all%`: all tags.
 * `%allo%`: do not use this unless you know what you're doing. It is the same as %all%, but without the removal of forbidden characters and any other kind treatment (using it as a filename may cause some images to not save).
 * `%url_file%`: the original URL of that file.
@@ -70,6 +69,8 @@ Example: `%md5:maxlength=8%` = `1bc29b36`
 
 ## Dates
 ### Format
+Beware of not using any character forbidden by your operating system in the format, or images won't save.
+
 | Expression      | Output      |
 | --------------- | ----------- |
 | d | the day as number without a leading zero (1 to 31) |
