@@ -50,7 +50,26 @@ Which would generate files such as:
 * `%url_file%`: the original URL of that file.
 * `%url_page%`: the URL of the details page of that file.
 
-# Dates
+
+# Options (starting v4.7.0)
+
+## Introduction
+Most tokens can have options. To add options to a token, just add `:` after its name, followed by the option name and its value (separated by a `=`). Multiple options can be set, separating them by `,`.
+
+When a same option is set multiple times, only the latest one is taken into account.
+
+The value can be omitted for boolean options. In this case, `option_name` will be equivalent to `option_name=true`. Useful to set multiple flags.
+
+Example: `%token:option1=value1,option2%`
+
+## Common options
+### maxlength (int)
+If the contents of the token is longer than this value, it will be cut.
+
+Example: `%md5:maxlength=8%` = `1bc29b36`
+
+## Dates
+### Format
 | Expression      | Output      |
 | --------------- | ----------- |
 | d | the day as number without a leading zero (1 to 31) |
@@ -85,11 +104,13 @@ Some examples, assumed that the date is 21 May 2001 at 14:13:09:
 | `hh:mm:ss.zzz`  | 14:13:09.042  |
 | `h:m:s ap`      | 2:13:9 pm     |
 
+Example: `%date:format=yyyy-MM-dd%` = `2001-05-21`
 
 # Custom tokens
 You can also add custom tokens. To do so, go to the options, "save" part and "custom tokens" subpart. Then just click the button "Add a new custom token" and choose a name and tags that will be searched (separate them with spaces). Any tags in this list found in the image will be placed into your token. For example if an image got tags "a", "b", "c", "d" and your tags list for token "test" is "a c e", "%test%" will be replaced by "a c".
 
 _Note: custom tokens with an already used name (such as %character%) will be used first._
+
 
 # Conditionals
 You can use conditionals in your filename, using strict inequality signs (< and >).
