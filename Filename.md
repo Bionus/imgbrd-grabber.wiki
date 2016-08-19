@@ -115,6 +115,9 @@ _Note: custom tokens with an already used name (such as %character%) will be use
 
 # Conditionals
 You can use conditionals in your filename, using strict inequality signs (< and >).
+
+*Note: there is currently issues with conditionals inside other conditionals, so it is advised to not imbricate conditionals in your filename.*
+
 ## Simple conditionals ##
 ### Token conditionals ###
 If any token found in the conditional does not exist or is empty, nothing into it will be displayed.
@@ -130,6 +133,7 @@ If the image doesn't have any artist, it will be:
 ```
 image -  %md5%.%ext%
 ```
+
 ### Tag conditionals ###
 You can also test directly the presence of a tag surrounding him with quotes. For example:
 ```
