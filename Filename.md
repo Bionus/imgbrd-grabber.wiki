@@ -65,7 +65,20 @@ Example: `%token:option1=value1,option2%`
 ### maxlength (int)
 If the contents of the token is longer than this value, it will be cut.
 
-Example: `%md5:maxlength=8%` = `1bc29b36`
+Example:
+```
+%md5% = 37d49104a49a3c27d3fabfd7e8c24f97
+%md5:maxlength=8% = 37d49104
+```
+
+### unsafe (bool)
+Disable removal of unsafe characters. Don't use it in normal filenames, as they won't save on Windows if they contain special characters.
+
+Example:
+```
+%copyright% = fate_stay_night
+%copyright:unsafe% = fate/stay_night
+```
 
 ## Dates
 ### Format
