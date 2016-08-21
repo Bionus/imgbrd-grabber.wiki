@@ -67,8 +67,11 @@ If the contents of the token is longer than this value, it will be cut.
 
 Example:
 ```
-%md5% = 37d49104a49a3c27d3fabfd7e8c24f97
-%md5:maxlength=8% = 37d49104
+%md5%
+37d49104a49a3c27d3fabfd7e8c24f97
+
+%md5:maxlength=8%
+37d49104
 ```
 
 ### unsafe (bool)
@@ -76,8 +79,39 @@ Disable removal of unsafe characters. Don't use it in normal filenames, as they 
 
 Example:
 ```
-%copyright% = fate_stay_night
-%copyright:unsafe% = fate/stay_night
+%copyright%
+fate_stay_night
+
+%copyright:unsafe%
+fate/stay_night
+```
+
+## Tags
+### Separator (string)
+The separator to use in a tag list.
+
+Example:
+```
+%character%
+character1 character2
+
+%character:separator=---%
+character1---character2
+```
+
+### Include namespace (boolean)
+If enabled, the namespace of the tags will be included in the result. Better used with the `usafe` option to keep the `:`.
+
+Example:
+```
+%all%
+artist1 tag1 character1 tag2
+
+%all:includenamespace%
+artist_artist1 general_tag1 character_character1 general_tag2
+
+%all:includenamespace,unsafe%
+artist:artist1 general:tag1 character:character1 general:tag2
 ```
 
 ## Dates
@@ -118,7 +152,11 @@ Some examples, assumed that the date is 21 May 2001 at 14:13:09:
 | `hh:mm:ss.zzz`  | 14:13:09.042  |
 | `h:m:s ap`      | 2:13:9 pm     |
 
-Example: `%date:format=yyyy-MM-dd%` = `2001-05-21`
+Example:
+```
+%date:format=yyyy-MM-dd%
+2001-05-21
+```
 
 # Custom tokens
 You can also add custom tokens. To do so, go to the options, "save" part and "custom tokens" subpart. Then just click the button "Add a new custom token" and choose a name and tags that will be searched (separate them with spaces). Any tags in this list found in the image will be placed into your token. For example if an image got tags "a", "b", "c", "d" and your tags list for token "test" is "a c e", "%test%" will be replaced by "a c".
