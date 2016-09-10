@@ -50,7 +50,7 @@ Which would generate files such as:
 * `%url_page%`: the URL of the details page of that file.
 
 
-# Options (starting v4.7.0)
+# Options
 
 ## Introduction
 Most tokens can have options. To add options to a token, just add `:` after its name, followed by the option name and its value (separated by a `=`). Multiple options can be set, separating them by `,`.
@@ -112,6 +112,24 @@ artist_artist1 general_tag1 character_character1 general_tag2
 
 %all:includenamespace,unsafe%
 artist:artist1 general:tag1 character:character1 general:tag2
+```
+
+### Exclude namespace (string list)
+The list of namespaces you don't want to see when using the "include namespace" option.
+
+Example:
+```
+%all%
+artist1 tag1 character1 tag2
+
+%all:includenamespace,unsafe%
+artist:artist1 general:tag1 character:character1 general:tag2
+
+%all:includenamespace,excludenamespace=general,unsafe%
+artist:artist1 tag1 character:character1 tag2
+
+%all:includenamespace,excludenamespace=general character,unsafe%
+artist:artist1 tag1 character1 tag2
 ```
 
 ## Dates
