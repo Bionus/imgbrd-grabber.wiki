@@ -78,12 +78,12 @@ C:\Windows\System32\cmd.exe /C copy "%path%" "C:\wamp\www\gelbooru\images\1\%md5
 
 And, in the Database part:
 
-* Driver: "QMYSQL"
-* Host: "localhost"
-* User: "root"
-* Password: "" (nothing)
-* Database: "gelbooru"
-* Start: "" (nothing)
+* Driver: `QMYSQL`
+* Host: `localhost`
+* User: `root`
+* Password: leave empty
+* Database: `gelbooru`
+* Start: leave empty
 * Image:
 ```
 INSERT INTO posts(creation_date, hash, image, height, width, ext, rating, tags, directory, active_date) VALUES(NOW(), "%md5%", "%md5%.%ext%", %height%, %width%, ".%ext%", "%rating%", " %allo% ", "1", "20110619");
