@@ -5,6 +5,7 @@
 * [[Filename]]
 * [[Favorites]]
 * [[Commands]]
+  * [[MyImouto]]
   * [[Gelbooru]]
 * [[Compilation]]
 * [[Command line interface|ConsoleUsage]]
