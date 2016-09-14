@@ -48,6 +48,8 @@ Which would generate files such as:
 * `%allo%`: do not use this unless you know what you're doing. It is the same as %all%, but without the removal of forbidden characters and any other kind treatment (using it as a filename may cause some images to not save).
 * `%url_file%`: the original URL of that file.
 * `%url_page%`: the URL of the details page of that file.
+* `%count%`: counts the current image downloaded during a batch download. Useful to have unique counters per batchs.
+* `%num%`: counter that goes up for every file with the same name. Useful to prevent overwriting already existing files.
 
 
 # Options
@@ -84,6 +86,19 @@ fate_stay_night
 
 %copyright:unsafe%
 fate/stay_night
+```
+
+## Counters
+### Length (int)
+Length of the left-pad of the counter.
+
+Example:
+```
+%count%.%ext%
+7.jpg
+
+%count:length=3%.%ext%
+007.jpg
 ```
 
 ## Tags
