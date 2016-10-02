@@ -183,7 +183,8 @@ $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
     if($enableRating)
     {
         // Set the rating.
-        ($conn->prepare("UPDATE images SET rating = '$rating' WHERE hash = '$hash'"))->execute();
+        $query = $conn->prepare("UPDATE images SET rating = '$rating' WHERE hash = '$hash'");
+        $query->execute();
     }
 
 
