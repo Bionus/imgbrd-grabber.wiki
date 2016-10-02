@@ -149,7 +149,7 @@ artist:artist1 tag1 character1 tag2
 
 ## Dates
 ### Format
-Beware of not using any character forbidden by your operating system in the format, or images won't save.
+Beware of not using any character forbidden by your operating system in the format, or images won't save (so you cannot use `:` on Windows for example).
 
 | Expression      | Output      |
 | --------------- | ----------- |
