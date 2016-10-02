@@ -151,6 +151,17 @@ $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
 
     $response = curl_exec($ch);
 
+    // Dump cURL errors.
+    if ($response === false)
+    {
+        echo 'cURL error! Aborting.';
+        var_dump(curl_getinfo($ch));
+        var_dump(curl_errno($ch));
+        var_dump(curl_error($ch));
+
+        die();
+    }
+
     // Make sure the upload succeeded.
     if (strpos($response, 'You should be redirected to') === false)
     {
