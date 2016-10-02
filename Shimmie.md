@@ -39,12 +39,12 @@ First, we're going to install WAMP, which contains everithing required to have a
 ## Max upload size
 
 1. Edit the `php.ini` file located in "C:\wamp\bin\php\php5.6.19" (the version number can change depending on which version of WAMP you installed).
-2. Change `upload_max_filesize = 2M` into `upload_max_filesize = 20M`.
+2. Change `upload_max_filesize = 2M` into `upload_max_filesize = 100M`.
 3. Restart WAMP services (left click > restart services).
 4. Go to http://localhost/phpmyadmin/
 5. Go to the "SQL" tab, and execute
 ```
-INSERT INTO `shimmie`.`config` (`name`, `value`) VALUES ('upload_size', '20971520');
+INSERT INTO `shimmie`.`config` (`name`, `value`) VALUES ('upload_size', '104857600');
 ```
 
 This will allow you to upload bigger files to Shimmie.
