@@ -39,7 +39,7 @@
 
         // The delimiter used by Grabber.
         // Set to ' ' to skip delimiter replacement.
-        $tagDelimiter = '%';
+        $tagDelimiter = ';';
 
     /* Upload Settings */
         // Mapping to replace categories given by Grabber with
