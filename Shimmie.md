@@ -1,0 +1,81 @@
+_Thanks a lot to [Siegen](https://github.com/Siegen) for his integration of Shimmie and upload script._
+
+
+
+# Introduction
+
+First of all, know that using commands can slow down huge batch downloads (a recent computer may need from 100ms to 1s more per image, which is very consequent).
+
+
+
+# Installation
+
+## Local web server
+
+First, we're going to install WAMP, which contains everithing required to have a local web server.
+
+1. Download the latest version of WampServer here (2.2e as I am writing this): http://sourceforge.net/projects/wampserver/
+2. Install it somewhere that doesn’t requires admin rights to write into (for example, the default location c:\wamp)
+3. At the end of the installation, the installer may ask for two things.
+  1. First, he will ask you what your favorite browser is. You can leave it to the default value which will be Internet Explorer, or change it to another browser (Firefox, Chrome, etc.).
+  2. Finally, he will ask some email settings. Leave the default values, you don’t care about that.
+4. Now that WampServer is installed, you should see a little green W in your system tray, near the clock (you may need to expand the tray to see it).
+5. Congratulations! You can visit your local server by going to [here](http://localhost/)!
+
+
+## Shimmie
+
+1. Download the latest version of Shimmie [here](https://github.com/shish/shimmie2).
+2. Extract it to the www directory in your WampServer installation folder. You can either extract it to a subfolder or not. If you extract it to a subfolder, the site’s url will be http://localhost/subfolder/, and if you don’t it will only be [http://localhost/](http://localhost/). It’s your choice, but if you don’t create a subfolder, you must remember to remove all the files in your www folder first. For the end of this tutorial, I’ll consider that you are using the subfolder "shimmie".
+3. Go to [http://localhost/phpmyadmin/](http://localhost/phpmyadmin/). If you have to login, use "root" as username and "" as password (no password).
+4. Then, go to the databases tab and create a database named "shimmie" with an "utf8_unicode_ci" encoding.
+5. Go to [http://localhost/shimmie/](http://localhost/shimmie/)
+6. Enter the location of the database then click "install".
+7. Hopefully you'll end up at the welcome screen!
+
+
+# Configuration
+
+## Shimmie
+
+Open the `core/userclass.class.php` in the Shimmie installation folder and change the anonymous user class from:
+```
+new UserClass("anonymous", "base", array(
+));
+```
+to
+```
+new UserClass("anonymous", "base", array(
+    "create_image" => True,
+    "edit_image_tag" => True,
+    "edit_image_source" => True,
+    "edit_image_owner" => True,
+));
+```
+
+It will allow anonymous users to do lots of things. It's not safe to use online, but since you're using a local server it's not an issue.
+
+## Grabber
+
+### Basic settings
+
+Enable the "Replace spaces by underscores" setting.
+
+Set the `Commands > Image` setting to
+```
+"C:\wamp\bin\php\php5.6.19\php.exe" "UploadToShimmie.php" -h="%md5%" -f="%path%" -t="%all:includenamespace,unsafe,separator=;%" -s="%website%" -r="%rating%"
+```
+*(change the path to PHP according to your installed version in WAMP: just go to "C:\wamp\bin\php" and there should be only one version)*
+
+### Upload script
+
+Download the [UploadToShimmie.php](https://github.com/Bionus/imgbrd-grabber/wiki/attachments/UploadToShimmie.php) file.
+
+If you did not use the defaults values everywhere:
+* Set `$uploadURL` to `localhost/shimmie/upload` if you used a subfolder, `localhost/upload` if you directly installed Shimmie in the www directory.
+* Update the database settings.
+* Set `$tagDelimiter` to `;` (the one in the command).
+
+Other settings can also be edited, at your own risk.
+
+Move the `UploadToShimmie.php` file to Grabber's installation folder.
