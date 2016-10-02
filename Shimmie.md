@@ -38,6 +38,8 @@ First, we're going to install WAMP, which contains everithing required to have a
 
 ## Max upload size
 
+The default max upload size is around 1MB. With these steps, it will increase to around 12MB.
+
 1. Edit the `php.ini` file located in "C:\wamp\bin\php\php5.6.19" (the version number can change depending on which version of WAMP you installed).
 2. Change `upload_max_filesize = 2M` into `upload_max_filesize = 100M`.
 3. Restart WAMP services (left click > restart services).
