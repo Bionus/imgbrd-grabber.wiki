@@ -30,7 +30,7 @@ First, we're going to install WAMP, which contains everithing required to have a
 3. Go to [http://localhost/phpmyadmin/](http://localhost/phpmyadmin/). If you have to login, use "root" as username and "" as password (no password).
 4. Then, go to the databases tab and create a database named "shimmie" with an "utf8_unicode_ci" encoding.
 5. Go to [http://localhost/shimmie/](http://localhost/shimmie/)
-6. Enter your database information then click "install" (type: `MySQL`, host: `localhost`, username: `root`, password: ``, db name: `shimmie`).
+6. Enter your database information then click "install" (type: `MySQL`, host: `localhost`, username: `root`, no password, db name: `shimmie`).
 7. Hopefully you'll end up at the welcome screen!
 
 
