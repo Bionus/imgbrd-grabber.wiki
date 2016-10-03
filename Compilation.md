@@ -5,24 +5,24 @@ Tired of waiting for the next update? Want to get the latest developer version? 
 
 # Windows
 
-## Dependancies
+## Dependencies
 
-Bullets with '`*`' are mandatory, other are optional. Note that the compiler I use is MSVC 2013. You can use MinGW or a more recent version of MSVC if it works for you. However know that this is the one I use to push releases and updates. You can also theorically replace Qt 5.3.2 by any Qt version from the 5.* branch.
+Bullets with '`*`' are mandatory, other are optional. Note that the compiler I use is MSVC 2015. You can use MinGW or a more recent version of MSVC if it works for you. However know that this is the one I use to push releases and updates. You can also theoretically replace Qt 5.7.0 by any Qt version from the 5.* branch.
 
-  * `*`Qt 5.3.2 (MSVC 2013 - x86)
-  * `*`Visual Studio 2013 compiler
-  * QScintilla2 (for syntax highlighting in Javascript filename window)
+  * `*`Qt 5.7.0 (MSVC 2015 - x86)
+  * `*`Visual Studio 2015 compiler
+  * QScintilla2 (for syntax highlighting in JavaScript filename window)
   * Google Breakpad (to handle crash and show a nice-looking crash window and backup traces)
 
 ## Instructions
 
 ### Qt
-You can find the 5.3.2 MSVC 2013 x86 version here: [http://download.qt-project.org/official_releases/qt/5.3/5.3.2/qt-opensource-windows-x86-msvc2013-5.3.2.exe](http://download.qt-project.org/official_releases/qt/5.3/5.3.2/qt-opensource-windows-x86-msvc2013-5.3.2.exe)
+You can find the 5.7.0 MSVC 2015 x86 version here: [http://download.qt-project.org/official_releases/qt/5.7/5.7.0/qt-opensource-windows-x86-msvc2015-5.7.0.exe](http://download.qt-project.org/official_releases/qt/5.7/5.7.0/qt-opensource-windows-x86-msvc2015-5.7.0.exe)
 
 Just download and install.
 
 ### Compiler
-You can use the free Visual Studio C++ Express version to compile (actually only the compiler is required). You can find it here: [https://www.visualstudio.com/downloads/download-visual-studio-vs#d-2013-express](https://www.visualstudio.com/downloads/download-visual-studio-vs#d-2013-express)
+You can use the free Visual Studio Community version to compile (actually only the compiler is required). You can find it here: [https://www.visualstudio.com/downloads/](https://www.visualstudio.com/downloads/)
 
 Just download and install.
 
@@ -60,19 +60,19 @@ touch release/settings.ini
 ```
 # Linux
 
-## Dependancies
+## Dependencies
 
 Bullets with '`*`' are mandatory, other are optional.
 
-  * `*`Qt 5.3.2
+  * `*`Qt 5.7.0
   * `*`g++
-  * QScintilla2 (for syntax highlighting in Javascript filename window)
+  * QScintilla2 (for syntax highlighting in JavaScript filename window)
   * Google Breakpad (to handle crash and show a nice-looking crash window and backup traces)
 
 ## Instructions
 
 ### Qt
-You can find the 5.3.2 x86 version here: [http://download.qt-project.org/official_releases/qt/5.3/5.3.2/qt-opensource-linux-x86-5.3.2.run](http://download.qt-project.org/official_releases/qt/5.3/5.3.2/qt-opensource-linux-x86-5.3.2.run)
+You can find the 5.7.0 x64 version here: [https://download.qt.io/official_releases/qt/5.7/5.7.0/qt-opensource-linux-x64-5.7.0.run](https://download.qt.io/official_releases/qt/5.7/5.7.0/qt-opensource-linux-x64-5.7.0.run)
 
 Just download and install.
 
