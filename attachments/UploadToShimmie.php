@@ -3,21 +3,28 @@
 /* Settings */
 
     /* Shimmie Settings */
+        // The URL of Shimmie's login form.
+        $loginURL = 'localhost/shimmie/user_admin/login';
+
         // The URL of Shimmie's built-in upload form.
         $uploadURL = 'localhost/shimmie/upload';
 
+        $shimmieUser        = 'admin';
+        $shimmiePassword    = '';
+
         // True if the ratings extension is enabled.
-        $enableRating = false;
+        $enableRating = true;
 
         // Any extra tags that should be applied to the image.
         // Should be a space-delimited list.
-        $extraTags = 'grabber';
+        $extraTags = 'technical:grabber';
 
     /* Database Settings */
-        $servername = "localhost";
-        $username = "root";
-        $password = ""; // REPLACE ME!
-        $dbname = "shimmie";
+        $servername = 'localhost';
+        $username   = 'root';
+        $password   = '';
+        $dbname     = 'shimmie';
+        $port       = null; // null for localhost. Usually 3306, otherwise.
 
     /* Argument Settings */
         // Argument list.
@@ -119,10 +126,24 @@
 
 
 
-// Connect to the database.
-$conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+/* Login To Shimmie */
+    // Set post fields.
+    $post =
+    [
+        'user' => $shimmieUser,
+        'pass' => $shimmiePassword
+    ];
 
+    // POST the form.
+    $ch = curl_init($loginURL);
+    curl_setopt($ch, CURLOPT_POST,1);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, $post);
+    curl_setopt($ch, CURLOPT_COOKIESESSION, true);
+    curl_setopt($ch, CURLOPT_COOKIEJAR, 'cookiejar.txt');
+    curl_setopt($ch, CURLOPT_COOKIEFILE, 'cookiefile.txt');
 
+    $response = curl_exec($ch);
 
 /* Image Upload */
     // Retrieve the image.
@@ -144,10 +165,13 @@ $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
     ];
 
     // POST the form.
-    $ch = curl_init($uploadURL);
-    curl_setopt($ch, CURLOPT_POST,1);
+    curl_setopt($ch, CURLOPT_URL, $uploadURL);
+    curl_setopt($ch, CURLOPT_POST, 1);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($ch, CURLOPT_POSTFIELDS, $post);
+    curl_setopt($ch, CURLOPT_COOKIESESSION, true);
+    curl_setopt($ch, CURLOPT_COOKIEJAR, 'cookiejar.txt');
+    curl_setopt($ch, CURLOPT_COOKIEFILE, 'cookiefile.txt');
 
     $response = curl_exec($ch);
 
@@ -191,8 +215,11 @@ $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
 
 /* Post Processing */
     // If the ratings extension is enabled...
-    if($enableRating)
+    if ($enableRating)
     {
+        // Connect to the database.
+        $conn = new PDO("mysql:host=$servername;dbname=$dbname;" . (isset($port) ? "port=$port" : ''), $username, $password);
+
         // Set the rating.
         $query = $conn->prepare("UPDATE images SET rating = '$rating' WHERE hash = '$hash'");
         $query->execute();
