@@ -32,6 +32,7 @@ First, we're going to install WAMP, which contains everithing required to have a
 5. Go to [http://localhost/shimmie/](http://localhost/shimmie/)
 6. Enter your database information then click "install" (type: `MySQL`, host: `localhost`, username: `root`, no password, db name: `shimmie`).
 7. Hopefully you'll end up at the welcome screen!
+8. From there, register a new user with the `admin` username to have your admin account.
 
 
 # Configuration
@@ -51,25 +52,6 @@ INSERT INTO `shimmie`.`config` (`name`, `value`) VALUES ('upload_size', '1048576
 
 This will allow you to upload bigger files to Shimmie.
 
-## Shimmie
-
-Open the `core/userclass.class.php` in the Shimmie installation folder and change the anonymous user class from:
-```
-new UserClass("anonymous", "base", array(
-));
-```
-to
-```
-new UserClass("anonymous", "base", array(
-    "create_image" => True,
-    "edit_image_tag" => True,
-    "edit_image_source" => True,
-    "edit_image_owner" => True,
-));
-```
-
-It will allow anonymous users to do lots of things. It's not safe to use online, but since you're using a local server it's not an issue.
-
 ## Grabber
 
 ### Basic settings
@@ -84,13 +66,6 @@ Set the `Commands > Image` setting to
 
 ### Upload script
 
-Download the [UploadToShimmie.php](https://github.com/Bionus/imgbrd-grabber/wiki/attachments/UploadToShimmie.php) file.
-
-If you did not use the defaults values everywhere:
-* Set `$uploadURL` to `localhost/shimmie/upload` if you used a subfolder, `localhost/upload` if you directly installed Shimmie in the www directory.
-* Update the database settings.
-* Set `$tagDelimiter` to `;` (the one in the command).
-
-Other settings can also be edited, at your own risk.
-
-Move the `UploadToShimmie.php` file to Grabber's installation folder.
+1. Download the [UploadToShimmie.php](https://github.com/Bionus/imgbrd-grabber/wiki/attachments/UploadToShimmie.php) file.
+2. Edit the contents accordingly if you did not follow the default settings of this tutorial (especially `shimmieUser` and `shimmiePassword`).
+3. Move the `UploadToShimmie.php` file to Grabber's installation folder.
