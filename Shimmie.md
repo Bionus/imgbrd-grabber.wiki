@@ -64,6 +64,9 @@ Set the `Commands > Image` setting to
 ```
 *(change the path to PHP according to your installed version in WAMP: just go to "C:\wamp\bin\php" and there should be only one version)*
 
+If you are using MAMP on a Mac, your PHP path will look something like this. Again, remember to change the version number.
+`/Applications/MAMP/bin/php/php5.6.19/`
+
 ### Upload script
 
 1. Download the [UploadToShimmie.php](https://github.com/Bionus/imgbrd-grabber/wiki/attachments/UploadToShimmie.php) file.
