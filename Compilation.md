@@ -134,7 +134,8 @@ touch release/settings.ini
 ```
 ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
-1. ```
+1.
+```
 brew install qt5 --with-docs --with-developer --with-dbus --with-mysql
 ```
 1. Edit `~/.bash_profile` and add the following line: 
