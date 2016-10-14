@@ -131,7 +131,7 @@ touch release/settings.ini
 ### Qt
 1. Install Xcode (https://itunes.apple.com/us/app/xcode/id497799835?mt=12).
 1. Open Terminal and run this code to install Homebrew, a package manager: ```ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"```
-1. `brew install qt5 --with-docs --with-developer --with-d-bus --with-mysql`.
+1. `brew install qt5 --with-docs --with-developer --with-dbus --with-mysql`.
 1. Edit `~/.bash_profile` and add the following line: `export PATH="/usr/local/Cellar/qt5/5.5.0/bin"`. This is the default path to your QT installation. Be sure to update the version number.
 
 ### Compiler
