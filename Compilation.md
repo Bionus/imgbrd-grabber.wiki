@@ -166,7 +166,7 @@ If you compile the program and run it as-is, it may say something like "no sourc
 ```
 appDir=release/Grabber.app/Contents/MacOS
 ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
-brew install qt5 --with-docs --with-developer --with-d-bus --with-mysql
+brew install qt5 --with-docs --with-developer --with-dbus --with-mysql
 brew install gcc
 qmake Grabber.pro
 make
