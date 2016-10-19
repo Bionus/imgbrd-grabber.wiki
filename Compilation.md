@@ -139,7 +139,7 @@ touch release/settings.ini
 1. Install QT5 with brew.
 
     ```bash
-    brew install qt5 --with-docs --with-developer --with-dbus --with-mysql
+    brew install qt5
     ```
 
 1. Edit `~/.bash_profile` and add the following line: 
