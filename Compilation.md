@@ -154,19 +154,6 @@ You can use the g++ compiler to compile the program. If it's not already install
 
 1. `brew install gcc`
 
-### QScintilla
-If you don't want to use QScintilla, edit the `gui/gui.pro` file and comment the `CONFIG += use_qscintilla` line (add a `#` sign at the beginning of the line).
-
-Else, you can find it here: [http://www.riverbankcomputing.com/software/qscintilla/download](http://www.riverbankcomputing.com/software/qscintilla/download)
-  1. Download
-  1. Open a terminal
-  1. Browse to where you extracted QScintilla using the "cd" command (for example, `cd ~/downloads/QScintilla-gpl-2.7.2`).
-  1. Type "cd Qt4Qt5" (without quotes)
-  1. Type "qmake qscintilla.pro" (without quotes)
-  1. Type "make" (without quotes)
-  1. Type "make install" (without quotes)
-  1. The shared libraries should now have been installed and the headers added to Qt
-
 ### Running
 
 If you compile the program and run it as-is, it may say something like "no sources found". The program requires to have a few files located at a specific place to run. You can make the program portable by moving the following files/folders to `grabber.app/contents/MacOS/`. Each of these items can be found in the "release" folder:
