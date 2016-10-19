@@ -51,7 +51,7 @@ If you want to use it, I won't explain here how to configure it to work with Qt.
 
 # Fedora
 
-```
+```bash
 sudo dnf install -y qt5-qtbase qt5-qtbase-devel qt5-qtmultimedia-devel qt5-qtscript-devel qscintilla-qt5-devel gcc-c++ --best
 qmake-qt5 Grabber.pro
 make
@@ -113,7 +113,7 @@ Another option would be to simply move the binary to the release folder after th
 
 ### All commands
 
-```
+```bash
 sudo add-apt-repository --yes ppa:ubuntu-sdk-team/ppa
 sudo apt-get update -qq
 sudo apt-get install -qq qt5-qmake qtbase5-dev qtdeclarative5-dev qtscript5-dev qtmultimedia5-dev libpulse-dev
@@ -179,10 +179,10 @@ If you compile the program and run it as-is, it may say something like "no sourc
 
 ### All commands
 
-```
+```bash
 appDir=release/Grabber.app/Contents/MacOS
 ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
-brew install qt5 --with-docs --with-developer --with-dbus --with-mysql
+brew install qt5
 brew install gcc
 qmake Grabber.pro
 make
