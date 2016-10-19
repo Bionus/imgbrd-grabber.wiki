@@ -147,8 +147,7 @@ touch release/settings.ini
     ```bash
     export PATH="/usr/local/Cellar/qt5/5.7.0/bin"
     ```
-
-This is the default path to your QT installation. **Be sure to update the version number or it won't work!**
+    This is the default path to your QT installation. **Be sure to update the version number or it won't work!**
 
 ### Compiler
 You can use the g++ compiler to compile the program. If it's not already installed, you can easily do so using the Homebrew package manager.
