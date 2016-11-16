@@ -11,6 +11,6 @@
 * [[Compilation]]
 * [[Command line interface|ConsoleUsage]]
 * [[NewSite]]
-* [[NewTranslation]]
+* [[Translation]]
 * [[PortableVersion]]
 
