@@ -11,3 +11,4 @@
 * Cleanup `mainwindow.cpp`
 * Separate program logic and GUI in separate projects: `gui`, `tests`, `cli`, `lib`, with `gui`, `tests`, `cli` depending only on `lib`
 * Better test coverage
+* OAuth (with [o2](https://github.com/pipacs/o2)?)
