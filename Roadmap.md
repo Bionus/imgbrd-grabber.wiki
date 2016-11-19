@@ -7,7 +7,6 @@
 * Close as many issues as possible
 * Add more SFW sources
 * Rename the repo to Grabber?
-* Arrow navigation in zoom window (#669, #568, #506)
 * Cleanup `mainwindow.cpp`
 * Separate program logic and GUI in separate projects: `gui`, `tests`, `cli`, `lib`, with `gui`, `tests`, `cli` depending only on `lib`
 * Better test coverage
