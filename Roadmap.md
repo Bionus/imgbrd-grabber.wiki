@@ -3,7 +3,6 @@
 * Better favorites
 * Allow to download using CLI
 * Auto-update models
-* Updater
 * Close as many issues as possible
 * Add more SFW sources
 * Rename the repo to Grabber?
