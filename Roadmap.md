@@ -3,7 +3,6 @@
 * Better favorites
 * Allow to download using CLI
 * Auto-update models
-* Close as many issues as possible
 * Add more SFW sources
 * Rename the repo to Grabber?
 * Cleanup `mainwindow.cpp`
