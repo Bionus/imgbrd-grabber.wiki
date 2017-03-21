@@ -12,5 +12,6 @@
 * [[Command line interface|ConsoleUsage]]
 * [[NewSite]]
 * [[Translation]]
+* [[Themes]]
 * [[PortableVersion]]
 * [[Roadmap]]
