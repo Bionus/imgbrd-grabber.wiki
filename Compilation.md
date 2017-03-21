@@ -158,7 +158,7 @@ You can use the g++ compiler to compile the program. If it's not already install
 
 ### Running
 
-If you compile the program and run it as-is, it may say something like "no sources found". The program requires to have a few files located at a specific place to run. You can make the program portable by moving the following files/folders to `grabber.app/contents/MacOS/`. Each of these items can be found in the "release" folder:
+If you compile the program and run it as-is, it may say something like "no sources found". The program requires to have a few files located at a specific place to run. You can make the program portable by moving the following files/folders to `Grabber.app/contents/MacOS/`. Each of these items can be found in the "release" folder:
 
 * sites/
 * languages/
@@ -168,13 +168,13 @@ If you compile the program and run it as-is, it may say something like "no sourc
 ### All commands
 
 ```bash
-appDir=release/Grabber.app/Contents/MacOS
+appDir=./gui/build/release/Grabber.app/Contents/MacOS
 ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 brew install qt5
 brew install gcc
 qmake Grabber.pro
 make
-mv gui/Grabber.app release
-mv release/* $appDir
+mv gui/build/release/Grabber.app release
+cp -r ./release/* $appDir
 touch $appDir/settings.ini
 ```
