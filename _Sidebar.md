@@ -4,6 +4,7 @@
 * [[GettingStarted]]
 * [[Filename]]
 * [[Favorites]]
+* [[WebsiteLogin]]
 * [[Commands]]
   * [[MyImouto]]
   * [[Gelbooru]]
