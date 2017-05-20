@@ -240,6 +240,18 @@ If, it does not have solo nor group:
 image -   %md5%.%ext%
 ```
 
+## Inverting conditions
+You can invert any condition by prefixing it with an exclamation mark `!` symbol.
+
+It works for tokens:
+```
+%md5% -<!%artist% no artist>.%ext%
+```
+As well as tags:
+```
+<image does not contain the tag !"tag1"> %md5%.%ext%
+```
+
 # JavaScript
 You can also use JavaScript in your filenames. To do so, you can either use the field in the filename window, that you can open clicking the "..." button near the filename field, or by adding "javascript:" before your script.
 
