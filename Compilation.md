@@ -1,6 +1,6 @@
 # Introduction
 
-Tired of waiting for the next update? Want to get the latest developer version? You can compile the program yourself.
+Tired of waiting for the next update? Want to get the latest developer version? Want to help on the program's development? You'll have to compile the program yourself.
 
 
 # Windows
@@ -11,6 +11,7 @@ Bullets with '`*`' are mandatory, other are optional. Note that the compiler I u
 
   * `*`Qt 5.7.0 (MSVC 2015 - x86)
   * `*`Visual Studio 2015 compiler
+  * `*`CMake 2.8.12 or above
   * QScintilla2 (for syntax highlighting in JavaScript filename window)
   * Google Breakpad (to handle crash and show a nice-looking crash window and backup traces)
 
@@ -27,7 +28,7 @@ You can use the free Visual Studio Community version to compile (actually only t
 Just download and install.
 
 ### QScintilla
-If you don't want to use QScintilla, edit the "Grabber.pro" file and comment the "CONFIG += use\_qscintilla" line (add a '#' sign at the beginning of the line).
+If you don't want to use QScintilla, edit the "gui/CMakeLists.pro" file and change the line `set(USE_QSCINTILLA 1)` into `set(USE_QSCINTILLA 0)`.
 
 Else, you can find it here: [http://www.riverbankcomputing.com/software/qscintilla/download](http://www.riverbankcomputing.com/software/qscintilla/download)
 
@@ -42,20 +43,23 @@ Else, you can find it here: [http://www.riverbankcomputing.com/software/qscintil
   1. The dlls should now have been installed and the headers added to Qt
 
 ### Google Breakpad
-If you don't want to use Google Breakpad, edit the "Grabber.pro" file and comment the "CONFIG += use\_breakpad" line (add a '#' sign at the beginning of the line).
+If you don't want to use Google Breakpad, edit the "gui/CMakeLists.pro" file and change the line `set(USE_BREAKPAD 1)` into `set(USE_BREAKPAD 0)`.
 
 If you want to use it, I won't explain here how to configure it to work with Qt. Beware that it's a real pain to have it work with Qt on Windows.
 
-  1. Open "Grabber.pri"
-  1. Edit the "BREAKPAD = D:/Programmation/C++/Qt/google-breakpad" line to match where you cloned Google Breakpad
+  1. Open "gui/CMakeLists.pro"
+  1. Edit the `set(BREAKPAD "D:/bin/google-breakpad")` line to match where you cloned Google Breakpad
 
 # Fedora
 
 ```bash
-sudo dnf install -y qt5-qtbase qt5-qtbase-devel qt5-qtmultimedia-devel qt5-qtscript-devel qscintilla-qt5-devel gcc-c++ --best
-qmake-qt5 Grabber.pro
+sudo dnf install -y qt5-qtbase qt5-qtbase-devel qt5-qtmultimedia-devel qt5-qtscript-devel qscintilla-qt5-devel cmake gcc-c++ --best
+mkdir build
+cd build
+cmake ..
 make
-mv gui/Grabber release/Grabber
+cd ..
+mv build/gui/gui release/Grabber
 touch release/settings.ini
 ```
 # Linux
@@ -66,6 +70,7 @@ Bullets with '`*`' are mandatory, other are optional.
 
   * `*`Qt 5.7.0
   * `*`g++
+  * `*`CMake 2.8.12 or above
   * QScintilla2 (for syntax highlighting in JavaScript filename window)
   * Google Breakpad (to handle crash and show a nice-looking crash window and backup traces)
 
@@ -80,7 +85,7 @@ Just download and install.
 You can use the g++ compiler to compile the program. If it's not already installed, the process may vary depending on your Linux distribution.
 
 ### QScintilla
-If you don't want to use QScintilla, edit the "Grabber.pro" file and comment the "CONFIG += use\_qscintilla" line (add a '#' sign at the beginning of the line).
+If you don't want to use QScintilla, edit the "gui/CMakeLists.pro" file and change the line `set(USE_QSCINTILLA 1)` into `set(USE_QSCINTILLA 0)`.
 
 Else, you can find it here: [http://www.riverbankcomputing.com/software/qscintilla/download](http://www.riverbankcomputing.com/software/qscintilla/download)
   1. Download
@@ -93,12 +98,12 @@ Else, you can find it here: [http://www.riverbankcomputing.com/software/qscintil
   1. The shared libraries should now have been installed and the headers added to Qt
 
 ### Google Breakpad
-If you don't want to use Google Breakpad, edit the "Grabber.pro" file and comment the "CONFIG += use\_breakpad" line (add a '#' sign at the beginning of the line.
+If you don't want to use Google Breakpad, edit the "gui/CMakeLists.pro" file and change the line `set(USE_BREAKPAD 1)` into `set(USE_BREAKPAD 0)`.
 
 If you want to use it, I won't explain here how to configure it to work with Qt, as it's a pretty complicated task.
 
-  1. Open "Grabber.pri"
-  1. Edit the "BREAKPAD = D:/Programmation/C++/Qt/google-breakpad" line to match where you cloned Google Breakpad
+  1. Open "gui/CMakeLists.pro"
+  1. Edit the `set(BREAKPAD "D:/bin/google-breakpad")` line to match where you cloned Google Breakpad
 
 ### Running
 
@@ -119,10 +124,13 @@ apt-get update -qq
 apt-get install -qq "qt5-qmake" "qtbase5-dev" "qtdeclarative5-dev" "qtscript5-dev" "qtmultimedia5-dev" "libpulse-dev" "qt5-default" "qttools5-dev-tools"
 apt-get install -qq "g++"
 
-QT_SELECT=5 qmake "Grabber.pro"
+mkdir build
+cd build
+cmake ..
 make
+cd ..
 
-mv "gui/build/release/Grabber" release
+mv "build/gui/gui" "release/Grabber"
 touch release/settings.ini
 ```
 
@@ -172,9 +180,15 @@ appDir=./gui/build/release/Grabber.app/Contents/MacOS
 ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 brew install qt5
 brew install gcc
-qmake Grabber.pro
+brew install cmake
+
+mkdir build
+cd build
+cmake ..
 make
-mv gui/build/release/Grabber.app release
+cd ..
+
+mv build/gui/gui.app release/Grabber.app
 cp -r ./release/* $appDir
 touch $appDir/settings.ini
 ```
