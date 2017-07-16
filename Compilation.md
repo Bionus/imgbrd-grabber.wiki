@@ -134,6 +134,53 @@ mv "build/gui/gui" "release/Grabber"
 touch release/settings.ini
 ```
 
+# Raspberry Pi (Raspbian)
+
+## Preparations
+This Tutorial was written for the Raspberry Pi 3 Model B using the desktop-version of Raspbian released on 2017-06-21. It should work with the Raspberry Pi 2 as well, but not with Raspberry Pi 1.
+First you should set memory-split to 16MB in _raspi-config_. You only need to do this for the compilation and can switch back to the old values, if you want to do that.
+
+## Install the required packages
+    sudo apt-get update && sudo apt-get upgrade
+    sudo apt-get install -qq qt5-qmake qtbase5-dev qtdeclarative5-dev qtscript5-dev qtmultimedia5-dev libpulse-dev qt5-default qttools5-dev-tools cmake libssl-dev
+
+## Download files
+    git clone https://github.com/Bionus/imgbrd-grabber.git --single-branch -b develop
+
+## Adjusting some files
+We have to modify the _CMakeLists.txt_, because there is no precompiled version of the Qt-package, that includes QtLinguistTools
+
+    cd imgbrd-grabber
+    pico CMakeLists.txt
+Search for the last 4 lines an comment them out
+
+    #add_subdirectory(tests)
+    #add_subdirectory(CrashReporter)
+
+    #add_subdirectory(languages)
+    #add_custom_target(translations DEPENDS General_translations CrashReporter_translations)
+
+Finally the compilation
+
+    mkdir build
+    cd build
+    cmake ..
+    make -j4
+
+Compilation should take less than 4 minutes. You can move the compiled files into the correct directory with
+
+    mv /home/pi/imgbrd-grabber/build/cli/cli /home/pi/imgbrd-grabber/release/cli
+    mv /home/pi/imgbrd-grabber/build/gui/gui /home/pi/imgbrd-grabber/release/gui
+    touch /home/pi/imgbrd-grabber/release/settings.ini
+
+You can now run your program from _/home/pi/imgbrd-grabber/release_.
+
+If you want to use the database-support of grabber, install one or all of these packages.
+
+    sudo apt-get install libqt5sql5-mysql
+    sudo apt-get install libqt5sql5-odbc
+    sudo apt-get install libqt5sql5-psql
+
 # macOS
 
 ## Instructions
