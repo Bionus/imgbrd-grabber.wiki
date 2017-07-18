@@ -152,7 +152,7 @@ We have to modify the _CMakeLists.txt_, because there is no precompiled version 
 
     cd imgbrd-grabber
     pico CMakeLists.txt
-Search for the last 4 lines an comment them out
+Search for the folling 4 lines near the end of the file and comment them out
 
     #add_subdirectory(tests)
     #add_subdirectory(CrashReporter)
