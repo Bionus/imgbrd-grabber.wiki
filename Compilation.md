@@ -142,7 +142,7 @@ First you should set memory-split to 16MB in _raspi-config_. You only need to do
 
 ## Install the required packages
     sudo apt-get update && sudo apt-get upgrade
-    sudo apt-get install -qq qt5-qmake qtbase5-dev qtdeclarative5-dev qtscript5-dev qtmultimedia5-dev libpulse-dev qt5-default qttools5-dev-tools cmake libssl-dev
+    sudo apt-get install -qq qt5-qmake qtbase5-dev qtdeclarative5-dev qtscript5-dev qtmultimedia5-dev libpulse-dev qt5-default qttools5-dev-tools cmake libssl-dev sqlite3 libqt5sql5-sqlite
 
 ## Download files
     git clone https://github.com/Bionus/imgbrd-grabber.git --single-branch -b develop
@@ -169,8 +169,8 @@ Finally the compilation
 
 Compilation should take less than 4 minutes. You can move the compiled files into the correct directory with
 
-    mv /home/pi/imgbrd-grabber/build/cli/cli /home/pi/imgbrd-grabber/release/cli
-    mv /home/pi/imgbrd-grabber/build/gui/gui /home/pi/imgbrd-grabber/release/gui
+    mv /home/pi/imgbrd-grabber/build/cli/Grabber-cli /home/pi/imgbrd-grabber/release/cli
+    mv /home/pi/imgbrd-grabber/build/gui/Grabber /home/pi/imgbrd-grabber/release/gui
     touch /home/pi/imgbrd-grabber/release/settings.ini
 
 You can now run your program from _/home/pi/imgbrd-grabber/release_.
