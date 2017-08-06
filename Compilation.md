@@ -119,10 +119,8 @@ Another option would be to simply move the binary to the release folder after th
 ### All commands
 
 ```bash
-add-apt-repository --yes "ppa:ubuntu-sdk-team/ppa"
-apt-get update -qq
 apt-get install -qq "qt5-qmake" "qtbase5-dev" "qtdeclarative5-dev" "qtscript5-dev" "qtmultimedia5-dev" "libpulse-dev" "qt5-default" "qttools5-dev-tools"
-apt-get install -qq "g++"
+apt-get install -qq "g++" "cmake"
 
 mkdir build
 cd build
