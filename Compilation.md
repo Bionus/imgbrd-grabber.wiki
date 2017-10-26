@@ -135,8 +135,9 @@ touch release/settings.ini
 # Raspberry Pi (Raspbian)
 
 ## Preparations
-This Tutorial was written for the Raspberry Pi 3 Model B using the desktop-version of Raspbian released on 2017-06-21. It should work with the Raspberry Pi 2 as well, but not with Raspberry Pi 1.
-First you should set memory-split to 16MB in _raspi-config_. You only need to do this for the compilation and can switch back to the old values, if you want to do that.
+This Tutorial was written for the Raspberry Pi 3 Model B using the desktop-version of Raspbian released on 2017-06-21. It should however also work with the Raspberry Pi 2, as well as the Raspberry Pi 1.
+
+You may need to set memory-split to 16MB in _raspi-config_, or increase your swap partition size. You only need to do this for the compilation and can switch back to the old values, if you want to do that.
 
 ## Install the required packages
     sudo apt-get update && sudo apt-get upgrade
