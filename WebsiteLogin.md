@@ -38,7 +38,21 @@ For this method, more information is required for Grabber to be able to log you 
 
 Here's an example of an HTML form and its associated settings.
 
-[[images/login-example-post-html.png]]
+```html
+<form action='/user_admin/login' method='POST'>
+    <table summary='Login Form' align='center'>
+        <tr>
+            <td width='70'>Name</td>
+            <td width='70'><input type='text' name='user'></td></tr>
+        <tr>
+            <td>Password</td>
+            <td><input type='password' name='pass'></td></tr>
+        <tr>
+            <td colspan='2'><input type='submit' name='gobu' value='Log In'></td>
+        </tr>
+    </table>
+</form>
+```
 
 [[images/login-example-post-settings.png]]
 
