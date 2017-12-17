@@ -34,15 +34,12 @@ You can also add your own language. See {{NewTranslation}} for details.
 
 # Default imageboards
 These are only the default imageboards, you can also add your own booru/imageboards very easily. If it is not a danbooru/gelbooru/shimmie-based one, you can ask for it on the Issues tag. See NewSite for details.
+  * [anime-pictures.net]( https://anime-pictures.net/)
   * [behoimi.org](http://behoimi.org/)
-  * [chan.sankakucomplex.com](http://chan.sankakucomplex.com/) _<font color="red">NSFW</font>_
   * [danbooru.donmai.us](http://danbooru.donmai.us/) _<font color="red">NSFW</font>_
   * [e621.net](http://e621.net/) _<font color="red">NSFW & Furry</font>_
   * [gelbooru.com](http://gelbooru.com/) _<font color="red">NSFW</font>_
-  * [genso.ws](http://genso.ws/) _<font color="red">NSFW</font>_
   * [hijiribe.donmai.us](http://hijiribe.donmai.us/) _<font color="red">NSFW</font>_
-  * [ichijou.org](http://ichijou.org/)
-  * [idol.sankakucomplex.com](http://idol.sankakucomplex.com/) _<font color="red">NSFW</font>_
   * [konachan.com](http://konachan.com/) _<font color="red">NSFW</font>_
   * [nekobooru.net](http://nekobooru.net/) _<font color="red">NSFW</font>_
   * [r34.booru.org](http://r34.booru.org/) _<font color="red">NSFW</font>_
@@ -52,8 +49,9 @@ These are only the default imageboards, you can also add your own booru/imageboa
   * [yande.re](http://yande.re/) _<font color="red">NSFW</font>_
   * [zerochan.net](http://zerochan.net/)
 
-# = Images from v3.1.0
+# Screenshots
 _Note: there is obviously no censorship in the program._
+_Screenshots have been taken on version 3.1.0._
 
 Displaying images from multiple imageboards
 
@@ -78,12 +76,3 @@ Downloading a bunch of images
 Changing filename settings
 
 ![](http://s4.noelshack.com/uploads/images/6478010154198_filename.png)
-
-# Other scripts
-Here is a non-exhaustive list of other scripts found on the Internet and having approximately the same goal (I haven't tested them all).
-  * [Danbooru Downloader](http://nandaka.wordpress.com/tag/danbooru-downloader/)
-  * [Tagbooru](http://code.google.com/p/tagbooru/)
-  * [danbooru-v7sh-grabber](http://code.google.com/p/danbooru-v7sh-grabber/)
-  * [Danbooru Downloader](https://addons.mozilla.org/fr/firefox/addon/danbooru-downloader/) module for Mozilla Firefox
-  * [Danbooru robot](http://code.google.com/p/danbooru-robot/)
-  * [Danbooru Batch Downloader](http://snipt.org/HMg)
