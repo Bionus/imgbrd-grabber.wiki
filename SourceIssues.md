@@ -1,0 +1,1 @@
+gelbooru.com: The XML API was disabled. See issue #1184.
