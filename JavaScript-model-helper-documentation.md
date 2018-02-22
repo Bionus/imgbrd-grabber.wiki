@@ -22,7 +22,7 @@ Global match a PCRE regex in a string.
 \d+ (\d+) (?<third>\d+)
 ```
 ```javascript
-"01 23 45 67 89 01 23 45 78"
+"01 23 45 67 89 01 23 45 67 89"
 ```
 ```javascript
 [
