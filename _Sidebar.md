@@ -14,6 +14,7 @@
 * [[New site|NewSite]]
   * [[New JavaScript source|New-JavaScript-source]]
   * [[JavaScript model helper|JavaScript-model-helper]]
+  * [[New XML source (legacy)|New-XML-source-(legacy)]]
 * [[Translation]]
 * [[Themes]]
 * [[PortableVersion]]
