@@ -11,7 +11,7 @@
   * [[Shimmie]]
 * [[Compilation]]
 * [[Command line interface|ConsoleUsage]]
-* [[New site|NewSite]]
+* [[New site|New-site]]
   * [[New JavaScript source|New-JavaScript-source]]
   * [[JavaScript model helper|JavaScript-model-helper]]
   * [[New XML source (legacy)|New-XML-source-(legacy)]]
