@@ -1,10 +1,11 @@
 # Grabber
 
 * [[Home]]
-* [[GettingStarted]]
+* [[Getting started|GettingStarted]]
 * [[Filename]]
 * [[Favorites]]
 * [[Website login|WebsiteLogin]]
+* [[Source status|SourceStatus]]
 * [[Commands]]
   * [[MyImouto]]
   * [[Gelbooru]]
