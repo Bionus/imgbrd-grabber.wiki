@@ -59,7 +59,7 @@ cd build
 cmake ..
 make
 cd ..
-mv build/gui/gui release/Grabber
+mv build/gui/Grabber release/Grabber
 touch release/settings.ini
 ```
 # Linux
