@@ -53,7 +53,7 @@ If you want to use it, I won't explain here how to configure it to work with Qt.
 # Fedora
 
 ```bash
-sudo dnf install -y qt5-qtbase qt5-qtbase-devel qt5-qtmultimedia-devel qt5-qtscript-devel qscintilla-qt5-devel cmake gcc-c++ --best
+sudo dnf install -y qt5-qtbase qt5-qtbase-devel qt5-qtmultimedia-devel qt5-qtscript-devel qscintilla-qt5-devel qt5-linguist cmake gcc-c++ --best
 mkdir build
 cd build
 cmake ..
